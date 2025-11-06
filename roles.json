@@ -1,0 +1,19 @@
+[
+  {
+    "id": "1",
+    "role": "admin"
+  },
+  {
+    "id": "2",
+    "role": "moderator"
+  },
+
+  {
+    "id": "3",
+    "role": "guest"
+  },
+  {
+    "id": "4",
+    "role": "user"
+  }
+]
