@@ -1,0 +1,521 @@
+[1mdiff --git a/jest.config.js b/jest.config.js[m
+[1mindex fa973e7..7a1f87e 100644[m
+[1m--- a/jest.config.js[m
+[1m+++ b/jest.config.js[m
+[36m@@ -9,6 +9,7 @@[m [mmodule.exports = {[m
+     "!src/server.js",[m
+   ],[m
+   testMatch: ["**/tests/**/*.test.js"],[m
+[32m+[m[32m  setupFilesAfterEnv: ["<rootDir>/src/tests/setup.js"],[m
+   verbose: true,[m
+   testTimeout: 30000,[m
+   maxWorkers: 1, // Ejecutar tests en serie para evitar conflictos de DB[m
+[1mdiff --git a/src/config/config.js b/src/config/config.js[m
+[1mindex 3ea4b35..883e811 100644[m
+[1m--- a/src/config/config.js[m
+[1m+++ b/src/config/config.js[m
+[36m@@ -10,6 +10,7 @@[m [mmodule.exports = {[m
+   test: {[m
+     use_env_variable: "DATABASE_URL",[m
+     dialect: "postgres",[m
+[32m+[m[32m    logging: false,[m
+   },[m
+   production: {[m
+     use_env_variable: "DATABASE_URL",[m
+[1mdiff --git a/src/controllers/booking.controllers.js b/src/controllers/booking.controllers.js[m
+[1mindex 298de47..43a9605 100644[m
+[1m--- a/src/controllers/booking.controllers.js[m
+[1m+++ b/src/controllers/booking.controllers.js[m
+[36m@@ -1,5 +1,17 @@[m
+ const bookingService = require("../services/booking.services");[m
+ const catchError = require("../utils/catchError");[m
+[32m+[m[32mconst { ForbiddenError } = require("../utils/customErrors");[m
+[32m+[m
+[32m+[m[32mconst isAdminOrModerator = (user) => {[m
+[32m+[m[32m  if (!user || !user.role) return false;[m
+[32m+[m[32m  const roleValue = String(user.role);[m
+[32m+[m[32m  return ([m
+[32m+[m[32m    roleValue === "1" ||[m
+[32m+[m[32m    roleValue === "2" ||[m
+[32m+[m[32m    roleValue === "admin" ||[m
+[32m+[m[32m    roleValue === "moderator"[m
+[32m+[m[32m  );[m
+[32m+[m[32m};[m
+ [m
+ // Obtener todas las reservas[m
+ const getAllBookings = catchError(async (req, res) => {[m
+[36m@@ -12,12 +24,28 @@[m [mconst getAllBookings = catchError(async (req, res) => {[m
+ const getBookingById = catchError(async (req, res) => {[m
+   const { id } = req.params;[m
+   const booking = await bookingService.getBookingById(id);[m
+[32m+[m
+[32m+[m[32m  const isOwner = booking.userId === req.user.id;[m
+[32m+[m
+[32m+[m[32m  if (!isOwner && !isAdminOrModerator(req.user)) {[m
+[32m+[m[32m    throw new ForbiddenError("No tienes permisos para consultar esta reserva");[m
+[32m+[m[32m  }[m
+[32m+[m
+   return res.json(booking);[m
+ });[m
+ [m
+ // Obtener reservas por usuario[m
+ const getBookingsByUserId = catchError(async (req, res) => {[m
+   const { userId } = req.params;[m
+[32m+[m
+[32m+[m[32m  const isOwner = Number(req.user.id) === Number(userId);[m
+[32m+[m
+[32m+[m[32m  if (!isOwner && !isAdminOrModerator(req.user)) {[m
+[32m+[m[32m    throw new ForbiddenError([m
+[32m+[m[32m      "No tienes permisos para consultar estas reservas"[m
+[32m+[m[32m    );[m
+[32m+[m[32m  }[m
+[32m+[m
+   const bookings = await bookingService.getBookingsByUserId(userId);[m
+   return res.json(bookings);[m
+ });[m
+[36m@@ -40,14 +68,18 @@[m [mconst createBooking = catchError(async (req, res) => {[m
+ const updateBooking = catchError(async (req, res) => {[m
+   const { id } = req.params;[m
+   const bookingData = req.body;[m
+[31m-  const updatedBooking = await bookingService.updateBooking(id, bookingData);[m
+[32m+[m[32m  const updatedBooking = await bookingService.updateBooking([m
+[32m+[m[32m    id,[m
+[32m+[m[32m    bookingData,[m
+[32m+[m[32m    req.user[m
+[32m+[m[32m  );[m
+   return res.json(updatedBooking);[m
+ });[m
+ [m
+ // Eliminar reserva[m
+ const deleteBooking = catchError(async (req, res) => {[m
+   const { id } = req.params;[m
+[31m-  const result = await bookingService.deleteBooking(id);[m
+[32m+[m[32m  const result = await bookingService.deleteBooking(id, req.user);[m
+   return res.json(result);[m
+ });[m
+ [m
+[1mdiff --git a/src/routes/booking.router.js b/src/routes/booking.router.js[m
+[1mindex d1abfaa..743c5b1 100644[m
+[1m--- a/src/routes/booking.router.js[m
+[1m+++ b/src/routes/booking.router.js[m
+[36m@@ -10,24 +10,30 @@[m [mconst {[m
+ } = require("../controllers/booking.controllers");[m
+ const express = require("express");[m
+ const { verifyJWT } = require("../middlewares/auth.middleware");[m
+[32m+[m[32mconst { verifyAdminOrModerator } = require("../middlewares/verifiedRole");[m
+ const router = express.Router();[m
+ [m
+ router[m
+   .route("/")[m
+[31m-  .get(getAllBookings) // 🌍 Público (listar todas las reservas)[m
+[31m-  .post(verifyJWT, createBooking); // 🔒 Privada (usuario autenticado - crear reserva)[m
+[32m+[m[32m  .get(verifyJWT, verifyAdminOrModerator, getAllBookings)[m
+[32m+[m[32m  .post(verifyJWT, createBooking);[m
+[32m+[m
+[32m+[m[32m// Ruta para ver las propias reservas del usuario autenticado[m
+[32m+[m[32mrouter.get("/me/bookings", verifyJWT, getMyBookings);[m
+ [m
+ router[m
+   .route("/:id")[m
+[31m-  .get(getBookingById) // 🌍 Público (ver reserva por ID)[m
+[31m-  .put(verifyJWT, updateBooking) // 🔒 Privada (usuario autenticado - actualizar reserva)[m
+[31m-  .delete(verifyJWT, deleteBooking); // 🔒 Privada (usuario autenticado - eliminar reserva)[m
+[32m+[m[32m  .get(verifyJWT, getBookingById)[m
+[32m+[m[32m  .put(verifyJWT, updateBooking)[m
+[32m+[m[32m  .delete(verifyJWT, deleteBooking);[m
+ [m
+ // Rutas específicas por usuario y hotel[m
+[31m-router.get("/user/:userId", getBookingsByUserId); // 🌍 Público (ver reservas de un usuario)[m
+[31m-router.get("/hotel/:hotelId", getBookingsByHotelId); // 🌍 Público (ver reservas de un hotel)[m
+[31m-[m
+[31m-// Ruta para ver las propias reservas del usuario autenticado[m
+[31m-router.get("/me/bookings", verifyJWT, getMyBookings); // 🔒 Privada (usuario autenticado - ver mis reservas)[m
+[32m+[m[32mrouter.get("/user/:userId", verifyJWT, getBookingsByUserId);[m
+[32m+[m[32mrouter.get([m
+[32m+[m[32m  "/hotel/:hotelId",[m
+[32m+[m[32m  verifyJWT,[m
+[32m+[m[32m  verifyAdminOrModerator,[m
+[32m+[m[32m  getBookingsByHotelId[m
+[32m+[m[32m);[m
+ [m
+ module.exports = router;[m
+[1mdiff --git a/src/services/booking.services.js b/src/services/booking.services.js[m
+[1mindex 7091685..a4b2eff 100644[m
+[1m--- a/src/services/booking.services.js[m
+[1m+++ b/src/services/booking.services.js[m
+[36m@@ -1,181 +1,194 @@[m
+[31m-const { where } = require("sequelize");[m
+ const { Booking, User, Hotel } = require("../models");[m
+[32m+[m[32mconst {[m
+[32m+[m[32m  ForbiddenError,[m
+[32m+[m[32m  NotFoundError,[m
+[32m+[m[32m  ValidationError,[m
+[32m+[m[32m} = require("../utils/customErrors");[m
+[32m+[m
+[32m+[m[32mconst isAdminOrModerator = (user) => {[m
+[32m+[m[32m  if (!user || !user.role) return false;[m
+[32m+[m[32m  const roleValue = String(user.role);[m
+[32m+[m[32m  return ([m
+[32m+[m[32m    roleValue === "1" ||[m
+[32m+[m[32m    roleValue === "2" ||[m
+[32m+[m[32m    roleValue === "admin" ||[m
+[32m+[m[32m    roleValue === "moderator"[m
+[32m+[m[32m  );[m
+[32m+[m[32m};[m
+ [m
+ class BookingService {[m
+   // Obtener todas las reservas[m
+   async getAllBookings(hotelId) {[m
+     const whereClause = hotelId ? { hotelId } : {};[m
+[31m-    try {[m
+[31m-      const bookings = await Booking.findAll({[m
+[31m-        where: whereClause,[m
+[31m-[m
+[31m-        include: [[m
+[31m-          {[m
+[31m-            model: User,[m
+[31m-            as: "user",[m
+[31m-            attributes: { exclude: ["password"] },[m
+[31m-          },[m
+[31m-          {[m
+[31m-            model: Hotel,[m
+[31m-            as: "hotel",[m
+[31m-          },[m
+[31m-        ],[m
+[31m-      });[m
+[31m-      return bookings;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al obtener reservas: ${error.message}`);[m
+[31m-    }[m
+[32m+[m[32m    const bookings = await Booking.findAll({[m
+[32m+[m[32m      where: whereClause,[m
+[32m+[m[32m      include: [[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: User,[m
+[32m+[m[32m          as: "user",[m
+[32m+[m[32m          attributes: { exclude: ["password"] },[m
+[32m+[m[32m        },[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: Hotel,[m
+[32m+[m[32m          as: "hotel",[m
+[32m+[m[32m        },[m
+[32m+[m[32m      ],[m
+[32m+[m[32m    });[m
+[32m+[m[32m    return bookings;[m
+   }[m
+ [m
+   // Obtener reserva por ID[m
+   async getBookingById(id) {[m
+[31m-    try {[m
+[31m-      const foundBooking = await Booking.findByPk(id, {[m
+[31m-        include: [[m
+[31m-          {[m
+[31m-            model: User,[m
+[31m-            as: "user",[m
+[31m-            attributes: { exclude: ["password"] },[m
+[31m-          },[m
+[31m-          {[m
+[31m-            model: Hotel,[m
+[31m-            as: "hotel",[m
+[31m-          },[m
+[31m-        ],[m
+[31m-      });[m
+[31m-      if (!foundBooking) {[m
+[31m-        throw new Error("Reserva no encontrada");[m
+[31m-      }[m
+[31m-      return foundBooking;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al obtener reserva: ${error.message}`);[m
+[32m+[m[32m    const foundBooking = await Booking.findByPk(id, {[m
+[32m+[m[32m      include: [[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: User,[m
+[32m+[m[32m          as: "user",[m
+[32m+[m[32m          attributes: { exclude: ["password"] },[m
+[32m+[m[32m        },[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: Hotel,[m
+[32m+[m[32m          as: "hotel",[m
+[32m+[m[32m        },[m
+[32m+[m[32m      ],[m
+[32m+[m[32m    });[m
+[32m+[m
+[32m+[m[32m    if (!foundBooking) {[m
+[32m+[m[32m      throw new NotFoundError("Reserva no encontrada");[m
+     }[m
+[32m+[m
+[32m+[m[32m    return foundBooking;[m
+   }[m
+ [m
+   // Obtener reservas por usuario[m
+   async getBookingsByUserId(userId) {[m
+[31m-    try {[m
+[31m-      const bookings = await Booking.findAll({[m
+[31m-        where: { userId },[m
+[31m-        include: [[m
+[31m-          {[m
+[31m-            model: Hotel,[m
+[31m-            as: "hotel",[m
+[31m-          },[m
+[31m-        ],[m
+[31m-      });[m
+[31m-      return bookings;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error([m
+[31m-        `Error al obtener reservas del usuario: ${error.message}`[m
+[31m-      );[m
+[31m-    }[m
+[32m+[m[32m    const bookings = await Booking.findAll({[m
+[32m+[m[32m      where: { userId },[m
+[32m+[m[32m      include: [[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: Hotel,[m
+[32m+[m[32m          as: "hotel",[m
+[32m+[m[32m        },[m
+[32m+[m[32m      ],[m
+[32m+[m[32m    });[m
+[32m+[m[32m    return bookings;[m
+   }[m
+ [m
+   // Obtener reservas por hotel[m
+   async getBookingsByHotelId(hotelId) {[m
+[31m-    try {[m
+[31m-      const bookings = await Booking.findAll({[m
+[31m-        where: { hotelId },[m
+[31m-        include: [[m
+[31m-          {[m
+[31m-            model: User,[m
+[31m-            as: "user",[m
+[31m-            attributes: { exclude: ["password"] },[m
+[31m-          },[m
+[31m-        ],[m
+[31m-      });[m
+[31m-      return bookings;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al obtener reservas del hotel: ${error.message}`);[m
+[31m-    }[m
+[32m+[m[32m    const bookings = await Booking.findAll({[m
+[32m+[m[32m      where: { hotelId },[m
+[32m+[m[32m      include: [[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: User,[m
+[32m+[m[32m          as: "user",[m
+[32m+[m[32m          attributes: { exclude: ["password"] },[m
+[32m+[m[32m        },[m
+[32m+[m[32m      ],[m
+[32m+[m[32m    });[m
+[32m+[m[32m    return bookings;[m
+   }[m
+ [m
+   // Crear nueva reserva[m
+   async createBooking(bookingData) {[m
+[31m-    try {[m
+[31m-      const { userId, hotelId, checkIn, checkOut, totalPrice, status } =[m
+[31m-        bookingData;[m
+[32m+[m[32m    const { userId, hotelId, checkIn, checkOut, totalPrice, status } =[m
+[32m+[m[32m      bookingData;[m
+ [m
+[31m-      // Validar que las fechas sean válidas[m
+[31m-      const checkInDate = new Date(checkIn);[m
+[31m-      const checkOutDate = new Date(checkOut);[m
+[32m+[m[32m    const checkInDate = new Date(checkIn);[m
+[32m+[m[32m    const checkOutDate = new Date(checkOut);[m
+ [m
+[31m-      if (checkInDate >= checkOutDate) {[m
+[31m-        throw new Error([m
+[31m-          "La fecha de entrada debe ser anterior a la fecha de salida"[m
+[31m-        );[m
+[31m-      }[m
+[32m+[m[32m    if ([m
+[32m+[m[32m      Number.isNaN(checkInDate.getTime()) ||[m
+[32m+[m[32m      Number.isNaN(checkOutDate.getTime())[m
+[32m+[m[32m    ) {[m
+[32m+[m[32m      throw new ValidationError("Las fechas de la reserva no son válidas");[m
+[32m+[m[32m    }[m
+ [m
+[31m-      if (checkInDate < new Date()) {[m
+[31m-        throw new Error("La fecha de entrada no puede ser anterior a hoy");[m
+[31m-      }[m
+[32m+[m[32m    if (checkInDate >= checkOutDate) {[m
+[32m+[m[32m      throw new ValidationError([m
+[32m+[m[32m        "La fecha de entrada debe ser anterior a la fecha de salida"[m
+[32m+[m[32m      );[m
+[32m+[m[32m    }[m
+ [m
+[31m-      // Crear reserva[m
+[31m-      const newBooking = await Booking.create({[m
+[31m-        userId,[m
+[31m-        hotelId,[m
+[31m-        checkIn: checkInDate,[m
+[31m-        checkOut: checkOutDate,[m
+[31m-        totalPrice,[m
+[31m-        status: status || "pending",[m
+[31m-      });[m
+[31m-[m
+[31m-      // Retornar con relaciones incluidas[m
+[31m-      const bookingWithRelations = await this.getBookingById(newBooking.id);[m
+[31m-      return bookingWithRelations;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al crear reserva: ${error.message}`);[m
+[32m+[m[32m    if (checkInDate < new Date()) {[m
+[32m+[m[32m      throw new ValidationError([m
+[32m+[m[32m        "La fecha de entrada no puede ser anterior a hoy"[m
+[32m+[m[32m      );[m
+     }[m
+[32m+[m
+[32m+[m[32m    const newBooking = await Booking.create({[m
+[32m+[m[32m      userId,[m
+[32m+[m[32m      hotelId,[m
+[32m+[m[32m      checkIn: checkInDate,[m
+[32m+[m[32m      checkOut: checkOutDate,[m
+[32m+[m[32m      totalPrice,[m
+[32m+[m[32m      status: status || "pending",[m
+[32m+[m[32m    });[m
+[32m+[m
+[32m+[m[32m    const bookingWithRelations = await this.getBookingById(newBooking.id);[m
+[32m+[m[32m    return bookingWithRelations;[m
+   }[m
+ [m
+   // Actualizar reserva[m
+[31m-  async updateBooking(id, bookingData) {[m
+[31m-    try {[m
+[31m-      const foundBooking = await Booking.findByPk(id);[m
+[31m-      if (!foundBooking) {[m
+[31m-        throw new Error("Reserva no encontrada");[m
+[32m+[m[32m  async updateBooking(id, bookingData, requestingUser) {[m
+[32m+[m[32m    const foundBooking = await Booking.findByPk(id);[m
+[32m+[m
+[32m+[m[32m    if (!foundBooking) {[m
+[32m+[m[32m      throw new NotFoundError("Reserva no encontrada");[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    if ([m
+[32m+[m[32m      !isAdminOrModerator(requestingUser) &&[m
+[32m+[m[32m      Number(foundBooking.userId) !== Number(requestingUser.id)[m
+[32m+[m[32m    ) {[m
+[32m+[m[32m      throw new ForbiddenError([m
+[32m+[m[32m        "No tienes permisos para actualizar esta reserva"[m
+[32m+[m[32m      );[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    if (bookingData.checkIn || bookingData.checkOut) {[m
+[32m+[m[32m      const checkInDate = new Date(bookingData.checkIn || foundBooking.checkIn);[m
+[32m+[m[32m      const checkOutDate = new Date([m
+[32m+[m[32m        bookingData.checkOut || foundBooking.checkOut[m
+[32m+[m[32m      );[m
+[32m+[m
+[32m+[m[32m      if ([m
+[32m+[m[32m        Number.isNaN(checkInDate.getTime()) ||[m
+[32m+[m[32m        Number.isNaN(checkOutDate.getTime())[m
+[32m+[m[32m      ) {[m
+[32m+[m[32m        throw new ValidationError("Las fechas de la reserva no son válidas");[m
+       }[m
+ [m
+[31m-      // Validar fechas si se están actualizando[m
+[31m-      if (bookingData.checkIn || bookingData.checkOut) {[m
+[31m-        const checkInDate = new Date([m
+[31m-          bookingData.checkIn || foundBooking.checkIn[m
+[31m-        );[m
+[31m-        const checkOutDate = new Date([m
+[31m-          bookingData.checkOut || foundBooking.checkOut[m
+[32m+[m[32m      if (checkInDate >= checkOutDate) {[m
+[32m+[m[32m        throw new ValidationError([m
+[32m+[m[32m          "La fecha de entrada debe ser anterior a la fecha de salida"[m
+         );[m
+[31m-[m
+[31m-        if (checkInDate >= checkOutDate) {[m
+[31m-          throw new Error([m
+[31m-            "La fecha de entrada debe ser anterior a la fecha de salida"[m
+[31m-          );[m
+[31m-        }[m
+       }[m
+[32m+[m[32m    }[m
+ [m
+[31m-      await foundBooking.update(bookingData);[m
+[32m+[m[32m    await foundBooking.update(bookingData);[m
+ [m
+[31m-      // Retornar con relaciones incluidas[m
+[31m-      const updatedBooking = await this.getBookingById(id);[m
+[31m-      return updatedBooking;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al actualizar reserva: ${error.message}`);[m
+[31m-    }[m
+[32m+[m[32m    const updatedBooking = await this.getBookingById(id);[m
+[32m+[m[32m    return updatedBooking;[m
+   }[m
+ [m
+   // Eliminar reserva[m
+[31m-  async deleteBooking(id) {[m
+[31m-    try {[m
+[31m-      const foundBooking = await Booking.findByPk(id);[m
+[31m-      if (!foundBooking) {[m
+[31m-        throw new Error("Reserva no encontrada");[m
+[31m-      }[m
+[32m+[m[32m  async deleteBooking(id, requestingUser) {[m
+[32m+[m[32m    const foundBooking = await Booking.findByPk(id);[m
+[32m+[m
+[32m+[m[32m    if (!foundBooking) {[m
+[32m+[m[32m      throw new NotFoundError("Reserva no encontrada");[m
+[32m+[m[32m    }[m
+ [m
+[31m-      await foundBooking.destroy();[m
+[31m-      return { message: "Reserva eliminada exitosamente" };[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al eliminar reserva: ${error.message}`);[m
+[32m+[m[32m    if ([m
+[32m+[m[32m      !isAdminOrModerator(requestingUser) &&[m
+[32m+[m[32m      Number(foundBooking.userId) !== Number(requestingUser.id)[m
+[32m+[m[32m    ) {[m
+[32m+[m[32m      throw new ForbiddenError("No tienes permisos para eliminar esta reserva");[m
+     }[m
+[32m+[m
+[32m+[m[32m    await foundBooking.destroy();[m
+[32m+[m[32m    return { message: "Reserva eliminada exitosamente" };[m
+   }[m
+ }[m
+ [m
+[1mdiff --git a/src/services/image.services.js b/src/services/image.services.js[m
+[1mindex 02879c3..0f6d3c4 100644[m
+[1m--- a/src/services/image.services.js[m
+[1m+++ b/src/services/image.services.js[m
+[36m@@ -3,146 +3,134 @@[m [mconst { Image, Hotel } = require("../models");[m
+ class ImageService {[m
+   // Obtener todas las imágenes[m
+   async getAllImages() {[m
+[31m-    try {[m
+[31m-      const images = await Image.findAll({[m
+[31m-        include: [[m
+[31m-          {[m
+[31m-            model: Hotel,[m
+[31m-            attributes: ["id", "name"],[m
+[31m-          },[m
+[31m-        ],[m
+[31m-      });[m
+[31m-      return images;[m
+[31m-    } catch (error) {[m
+[31m-      throw new Error(`Error al obtener imágenes: ${error.message}`);[m
+[31m-    }[m
+[32m+[m[32m    const images = await Image.findAll({[m
+[32m+[m[32m      include: [[m
+[32m+[m[32m        {[m
+[32m+[m[32m          model: Hotel,[m
+[32m+[m[32m          attributes: ["id", "name"],[m
+[32m+[m[32m        },[m
+[32m+[m[32m      ],[m
+[32m+[m[32m    });[m
+[32m+[m[32m    return images;[m
+   }[m
+ [m
+   // Obtener imagen por ID[m
+   async getImageById(id) {[m
+[31m-    try {[m
+[31m-      const foundImage = await Image.findByPk(id, {[m
+[31m-        include: [[m
+[31m-          {[m
+[31m-            model: Hotel,[m
+[31m-            attributes: ["id", "name"],[m
+[31m-          },[m
+[31m-        ],[m
+[31m-      });[m
+[31m-      if (!foundImage) {[m
+[31m-        throw ne

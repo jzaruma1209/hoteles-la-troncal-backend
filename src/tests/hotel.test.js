@@ -85,7 +85,7 @@ describe("Hotel API Tests", () => {
         token = loginRes.body.data.token;
       }
     } catch (error) {
-      console.log("Error en setup:", error.message);
+      console.error("Error en setup:", error.message);
     }
   });
 
@@ -99,7 +99,7 @@ describe("Hotel API Tests", () => {
       await City.destroy({ where: { name: testCity.name }, force: true });
       await User.destroy({ where: { email: testUser.email }, force: true });
     } catch (error) {
-      console.log("Error en cleanup:", error.message);
+      console.error("Error en cleanup:", error.message);
     }
   });
 

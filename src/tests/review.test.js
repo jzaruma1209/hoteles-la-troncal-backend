@@ -44,8 +44,6 @@ beforeAll(async () => {
       gender: "male",
     });
 
-    console.log("👤 Usuario creado:", createUserResponse.status);
-
     // Obtener ID del usuario desde la respuesta
     userId = createUserResponse.body.id || createUserResponse.body.data?.id;
     review.userId = userId;
@@ -62,13 +60,7 @@ beforeAll(async () => {
       loginResponse.body.data.token
     ) {
       TOKEN = loginResponse.body.data.token;
-      console.log("🔑 Token obtenido via login exitoso");
     } else {
-      console.error(
-        "❌ Error en login:",
-        loginResponse.status,
-        loginResponse.body
-      );
       // Fallback token (no debería usarse)
       TOKEN = "token_fallback";
     }
@@ -88,12 +80,6 @@ beforeAll(async () => {
       RETURNING id;
     `);
     hotelId = hotelResult[0].id;
-
-    console.log("✅ Datos de prueba REVIEW creados correctamente");
-    console.log("🔑 Token configurado para pruebas");
-    console.log("👤 ID de usuario:", userId);
-    console.log("🏙️ ID de ciudad:", cityId);
-    console.log("🏨 ID de hotel:", hotelId);
   } catch (error) {
     console.error("❌ Error creando datos de prueba:", error);
   }
@@ -109,21 +95,14 @@ test("POST -> 'BASE_URL', should return status code 201, and res.body with revie
     comment: review.comment,
   };
 
-  console.log("🔍 REQUEST DATA:", JSON.stringify(reviewToSend, null, 2));
-  console.log("🔐 TOKEN USADO:", TOKEN.substring(0, 20) + "...");
-
   const res = await request(app)
     .post(BASE_URL)
     .send(reviewToSend)
     .set("Authorization", `Bearer ${TOKEN}`);
 
-  console.log("📊 API RESPONSE STATUS:", res.status);
-  console.log("📋 API RESPONSE BODY:", JSON.stringify(res.body, null, 2));
-
   // Intentar extraer el ID de la review independientemente de la estructura
   const extractedId =
     res.body?.data?.id || res.body?.id || res.body?.review?.id;
-  console.log("🔑 EXTRACTED ID:", extractedId);
 
   // Asignar ID si existe, o mantener undefined para ver los fallos siguientes
   reviewId = extractedId;

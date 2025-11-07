@@ -29,8 +29,6 @@ describe("Review Votes API - Tests Aislados", () => {
       await City.destroy({ where: {}, force: true });
       await User.destroy({ where: {}, force: true });
 
-      console.log("✅ Tablas limpiadas");
-
       // Crear ciudad
       const city = await City.create({
         name: "Test City Vote",

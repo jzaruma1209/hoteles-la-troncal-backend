@@ -11,7 +11,7 @@ const databaseUrl = process.env.DATABASE_URL;
 // Configurar opciones de Sequelize
 const sequelizeOptions = {
   dialect: "postgres",
-  logging: NODE_ENV === "development" ? console.log : false,
+  logging: false, // Desactivado para evitar logs en tests y development
 };
 
 // Agregar SSL para producción (Vercel/Neon)
