@@ -45,7 +45,7 @@ class UserService {
   // Crear nuevo usuario
   async createUser(userData) {
     try {
-      const { firstName, lastName, email, password, gender, role } = userData;
+      const { firstName, lastName, email, password, gender } = userData;
 
       // Verificar si el usuario ya existe
       const existingUser = await this.getUserByEmail(email);
@@ -57,14 +57,14 @@ class UserService {
       const saltRounds = 10;
       const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-      // Crear usuario
+      // Crear usuario - SIEMPRE con role 4 (USER) en registro público
       const newUser = await User.create({
         firstName,
         lastName,
         email,
         password: hashedPassword,
         gender,
-        role, // Ahora se incluye el role del userData
+        role: 4, // 🔒 Forzado: Solo se puede registrar como USER
       });
 
       // Retornar sin password

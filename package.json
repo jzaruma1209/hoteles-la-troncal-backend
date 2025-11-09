@@ -8,6 +8,8 @@
     "dev": "nodemon src/server",
     "start": "node src/server",
     "reset:migrate": "node src/tests/testMigrate.js",
+    "db:seed": "npx sequelize-cli db:seed:all",
+    "db:seed:undo": "npx sequelize-cli db:seed:undo:all",
     "test": "jest --detectOpenHandles",
     "test:review-votes": "jest src/tests/review-vote.test.js --detectOpenHandles --verbose",
     "pretest": "npm run reset:migrate"

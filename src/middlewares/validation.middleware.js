@@ -1,6 +1,14 @@
 // Middleware para validar datos de usuario
 const validateUserData = (req, res, next) => {
-  const { firstName, lastName, email, password, gender } = req.body;
+  const { firstName, lastName, email, password, gender, role } = req.body;
+
+  // 🔒 Bloquear campo 'role' en registro público
+  if (req.method === "POST" && req.path === "/" && role !== undefined) {
+    return res.status(403).json({
+      success: false,
+      message: "No puedes especificar un rol al registrarte. Los usuarios se crean con rol USER por defecto.",
+    });
+  }
 
   // Validar campos requeridos para creación
   if (req.method === "POST" && req.path === "/") {
