@@ -1,802 +1,567 @@
-# 📚 BookApp - Sistema Completo de Gestión de Reservas de Hoteles# 📚 BookApp - Sistema Completo de Gestión de Reservas de Hoteles
+# BookApp - Sistema Completo de Gestión de Reservas de Hoteles
 
-![Node.js](https://img.shields.io/badge/Node.js-16+-green)![Node.js](https://img.shields.io/badge/Node.js-16+-green)
+![Node.js](https://img.shields.io/badge/Node.js-16+-green)
+![Express](https://img.shields.io/badge/Express-4.21.2-blue)
+![Sequelize](https://img.shields.io/badge/Sequelize-6.37.4-red)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-13+-blue)
+![JWT](https://img.shields.io/badge/JWT-9.0.2-purple)
+![Jest](https://img.shields.io/badge/Jest-30.2.0-orange)
+![Tests](https://img.shields.io/badge/Tests-99%20Passing-brightgreen)
 
-![Express](https://img.shields.io/badge/Express-4.21.2-blue)![Express](https://img.shields.io/badge/Express-4.21.2-blue)
+Una aplicacion robusta y escalable para la gestion y reserva de hoteles construida con Node.js, Express, Sequelize ORM y PostgreSQL. Incluye autenticacion JWT, sistema de roles, middlewares de seguridad, sistema de review-votes y una suite completa de testing.
 
-![Sequelize](https://img.shields.io/badge/Sequelize-6.37.4-red)![Sequelize](https://img.shields.io/badge/Sequelize-6.37.4-red)
+## Caracteristicas Principales
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-13+-blue)![PostgreSQL](https://img.shields.io/badge/PostgreSQL-13+-blue)
+- **Arquitectura MVC + Service Layer** - Estructura organizada y escalable
+- **Autenticacion JWT** - Sistema de tokens seguro con expiracion configurable
+- **Sistema de Roles** - Control de acceso granular (Admin, Moderator, Guest, User)
+- **Middlewares de Seguridad** - Rate limiting, validaciones y sanitizacion
+- **Encriptacion Bcrypt** - Hashing seguro de contrasenas con salt (10 rounds)
+- **Base de Datos PostgreSQL** - Persistencia robusta con Sequelize ORM
+- **Testing Completo** - ~99 tests con Jest y Supertest
+- **API RESTful** - 40+ endpoints bien documentados y estructurados
+- **Rate Limiting** - Proteccion contra ataques de fuerza bruta en login
+- **Review Votes** - Sistema de votacion de resenas (util/no util)
+- **Despliegue en Vercel** - Configuracion lista para serverless + Neon PostgreSQL
+- **Seeder de Admin** - Creacion automatica de usuario administrador
 
-![JWT](https://img.shields.io/badge/JWT-9.0.2-purple)![JWT](https://img.shields.io/badge/JWT-9.0.2-purple)
+## Stack Tecnologico
 
-![Jest](https://img.shields.io/badge/Jest-30.2.0-orange)![Jest](https://img.shields.io/badge/Jest-30.2.0-orange)
+### Backend Framework
 
-![Tests](https://img.shields.io/badge/Tests-99%20Passing-brightgreen)![Tests](https://img.shields.io/badge/Tests-99%20Passing-brightgreen)
-
-Una aplicación robusta y escalable para la gestión y reserva de hoteles construida con Node.js, Express, Sequelize ORM y PostgreSQL. Incluye autenticación JWT, sistema de roles, middlewares de seguridad y una suite completa de testing.Una aplicación robusta y escalable para la gestión y reserva de hoteles construida con Node.js, Express, Sequelize ORM y PostgreSQL. Incluye autenticación JWT, sistema de roles, middlewares de seguridad y una suite completa de testing.
-
-## 🌟 Características Principales## 🌟 Características Principales
-
-- **🏗️ Arquitectura MVC** - Estructura organizada y escalable- **🏗️ Arquitectura MVC** - Estructura organizada y escalable
-
-- **🔐 Autenticación JWT** - Sistema de tokens seguro con expiración- **🔐 Autenticación JWT** - Sistema de tokens seguro con expiración
-
-- **👥 Sistema de Roles** - Control de acceso granular (Admin, Moderator, User, Guest)- **👥 Sistema de Roles** - Control de acceso granular (Admin, Moderator, User, Guest)
-
-- **🛡️ Middlewares de Seguridad** - Rate limiting, validaciones y sanitización- **🛡️ Middlewares de Seguridad** - Rate limiting, validaciones y sanitización
-
-- **🔒 Encriptación Bcrypt** - Hashing seguro de contraseñas con salt- **🔒 Encriptación Bcrypt** - Hashing seguro de contraseñas con salt
-
-- **📊 Base de Datos PostgreSQL** - Persistencia robusta con Sequelize ORM- **📊 Base de Datos PostgreSQL** - Persistencia robusta con Sequelize ORM
-
-- **🧪 Testing Completo** - 99 tests con 100% de cobertura en componentes críticos- **🧪 Testing Completo** - 99 tests con 100% de cobertura en componentes críticos
-
-- **📝 API RESTful** - Endpoints bien documentados y estructurados- **📝 API RESTful** - Endpoints bien documentados y estructurados
-
-- **⚡ Rate Limiting** - Protección contra ataques de fuerza bruta- **⚡ Rate Limiting** - Protección contra ataques de fuerza bruta
-
-- **🔧 Configuración Flexible** - Variables de entorno y configuración por ambientes- **🔧 Configuración Flexible** - Variables de entorno y configuración por ambientes
-
-## 🛠️ Stack Tecnológico## 🛠️ Stack Tecnológico
-
-### Backend Framework### Backend Framework
-
-- **Node.js** (v16+) - Runtime de JavaScript
-
-- **Express.js** (v4.21.2) - Framework web minimalista- **Node.js** (v16+) - Runtime de JavaScript
-
-- **Express.js** (v4.21.2) - Framework web minimalista
+| Tecnologia | Version | Uso |
+|---|---|---|
+| **Node.js** | v16+ | Runtime de JavaScript |
+| **Express.js** | 4.21.2 | Framework web |
 
 ### Base de Datos
 
-- **PostgreSQL** (v13+) - Base de datos relacional### Base de Datos
+| Tecnologia | Version | Uso |
+|---|---|---|
+| **PostgreSQL** | 13+ | Base de datos relacional |
+| **Sequelize ORM** | 6.37.4 | Object-Relational Mapping |
+| **pg** | 8.13.0 | Driver de PostgreSQL |
+| **pg-hstore** | 2.3.4 | Serializacion hstore para PostgreSQL |
 
-- **Sequelize ORM** (v6.37.4) - Object-Relational Mapping
+### Seguridad
 
-- **PostgreSQL** (v13+) - Base de datos relacional
-
-### Seguridad- **Sequelize ORM** (v6.37.4) - Object-Relational Mapping
-
-- **bcrypt** (v6.0.0) - Hashing de contraseñas
-
-- **jsonwebtoken** (v9.0.2) - Autenticación JWT### Seguridad
-
-- **helmet** (v8.0.0) - Headers de seguridad HTTP
-
-- **bcrypt** (v6.0.0) - Hashing de contraseñas
-
-### Testing- **jsonwebtoken** (v9.0.2) - Autenticación JWT
-
-- **Jest** (v30.2.0) - Framework de testing- **helmet** (v8.0.0) - Headers de seguridad HTTP
-
-- **Supertest** (v7.1.4) - Testing de APIs HTTP
+| Tecnologia | Version | Uso |
+|---|---|---|
+| **bcrypt** | 6.0.0 | Hashing de contrasenas |
+| **jsonwebtoken** | 9.0.2 | Autenticacion JWT |
+| **helmet** | 8.0.0 | Headers de seguridad HTTP |
+| **cors** | 2.8.5 | Cross-Origin Resource Sharing |
 
 ### Testing
 
-### Utilidades
-
-- **cors** (v2.8.5) - Cross-Origin Resource Sharing- **Jest** (v30.2.0) - Framework de testing
-
-- **dotenv** (v16.4.5) - Gestión de variables de entorno- **Supertest** (v7.1.4) - Testing de APIs HTTP
-
-- **nodemon** (v3.1.7) - Auto-recarga en desarrollo
+| Tecnologia | Version | Uso |
+|---|---|---|
+| **Jest** | 30.2.0 | Framework de testing |
+| **Supertest** | 7.1.4 | Testing de APIs HTTP |
 
 ### Utilidades
 
-## 📁 Estructura del Proyecto
-
-- **cors** (v2.8.5) - Cross-Origin Resource Sharing
-
-````- **dotenv** (v16.4.5) - Gestión de variables de entorno
-
-bookapp/- **nodemon** (v3.1.7) - Auto-recarga en desarrollo
-
-├── 📄 README.md                       # Documentación principal
-
-├── 📄 package.json                    # Dependencias y scripts## 📁 Estructura del Proyecto
-
-├── 📄 .env                           # Variables de entorno
-
-├── 📄 .sequelizerc                   # Configuración Sequelize```
-
-├── 📄 roles.json                     # Definición de roles de usuariobookapp/
-
-│├── 📄 README.md                        # Documentación principal
-
-├── 📂 config/├── 📄 package.json                     # Dependencias y scripts
-
-│   └── 📄 config.json                # Configuración de base de datos├── 📄 .env                            # Variables de entorno
-
-│├── 📄 .sequelizerc                    # Configuración Sequelize
-
-└── 📂 src/├── 📄 roles.json                      # Definición de roles de usuario
-
-    ├── 📄 app.js                     # Configuración principal de Express├── 📄 BCRYPT_IMPLEMENTATION.md        # Documentación de seguridad bcrypt
-
-    ├── 📄 server.js                  # Punto de entrada del servidor├── 📄 MIDDLEWARES_DOCUMENTATION.md    # Documentación de middlewares
-
-    │├── 📄 ROLES_MIDDLEWARE.md             # Documentación de sistema de roles
-
-    ├── 📂 config/│
-
-    │   └── 📄 config.json            # Configuración adicional├── 📂 config/
-
-    ││   └── 📄 config.json                 # Configuración de base de datos
-
-    ├── 📂 controllers/│
-
-    │   ├── 📄 booking.controllers.js  # Controladores de reservas└── 📂 src/
-
-    │   ├── 📄 city.controllers.js     # Controladores de ciudades    ├── 📄 app.js                      # Configuración principal de Express
-
-    │   ├── 📄 hotel.controllers.js    # Controladores de hoteles    ├── 📄 server.js                   # Punto de entrada del servidor
-
-    │   ├── 📄 image.controllers.js    # Controladores de imágenes    │
-
-    │   ├── 📄 review.controllers.js   # Controladores de reseñas    ├── 📂 config/
-
-    │   └── 📄 user.controllers.js     # Controladores de usuarios    │   └── 📄 config.json             # Configuración adicional
-
-    │    │
-
-    ├── 📂 middlewares/    ├── 📂 controllers/
-
-    │   ├── 📄 index.js                # Exportador central de middlewares    │   └── 📄 user.controllers.js     # Controladores de usuarios
-
-    │   ├── 📄 auth.middleware.js      # Autenticación JWT    │
-
-    │   ├── 📄 validation.middleware.js # Validaciones de entrada    ├── 📂 middlewares/
-
-    │   ├── 📄 rateLimit.middleware.js # Limitación de intentos    │   ├── 📄 index.js                # Exportador central de middlewares
-
-    │   └── 📄 verifiedRole.js         # Verificación de roles    │   ├── 📄 auth.middleware.js      # Autenticación JWT
-
-    │    │   ├── 📄 validation.middleware.js # Validaciones de entrada
-
-    ├── 📂 migrations/    │   ├── 📄 rateLimit.middleware.js # Limitación de intentos
-
-    │   ├── 📄 20250929190807-create-user.js    # Migración de usuarios    │   └── 📄 verifiedRole.js         # Verificación de roles
-
-    │   ├── 📄 20251001142626-create-city.js    # Migración de ciudades    │
-
-    │   ├── 📄 20251002030300-create-hotel.js   # Migración de hoteles    ├── 📂 migrations/
-
-    │   ├── 📄 20251002164323-create-image.js   # Migración de imágenes    │   └── 📄 20250929190807-create-user.js # Migración de usuarios
-
-    │   ├── 📄 20251007161623-create-booking.js # Migración de reservas    │
-
-    │   └── 📄 20251007161954-create-review.js  # Migración de reseñas    ├── 📂 models/
-
-    │    │   ├── 📄 index.js                # Configuración de Sequelize
-
-    ├── 📂 models/    │   └── 📄 user.js                 # Modelo de usuario
-
-    │   ├── 📄 index.js                # Configuración de Sequelize    │
-
-    │   ├── 📄 user.js                 # Modelo de usuario    ├── 📂 routes/
-
-    │   ├── 📄 city.js                 # Modelo de ciudad    │   ├── 📄 index.js                # Router principal
-
-    │   ├── 📄 hotel.js                # Modelo de hotel    │   └── 📄 user.router.js          # Rutas de usuarios
-
-    │   ├── 📄 image.js                # Modelo de imagen    │
-
-    │   ├── 📄 booking.js              # Modelo de reserva    ├── 📂 seeders/                    # Datos de semilla (vacío)
-
-    │   └── 📄 review.js               # Modelo de reseña    │
-
-    │    ├── 📂 services/
-
-    ├── 📂 routes/    │   └── 📄 user.services.js        # Lógica de negocio de usuarios
-
-    │   ├── 📄 index.js                # Router principal    │
-
-    │   ├── 📄 user.router.js          # Rutas de usuarios    ├── 📂 tests/
-
-    │   ├── 📄 city.router.js          # Rutas de ciudades    │   ├── 📄 setup.js                # Configuración de tests
-
-    │   ├── 📄 hotel.router.js         # Rutas de hoteles    │   ├── 📄 testMigrate.js          # Utilidad de migración para tests
-
-    │   ├── 📄 image.router.js         # Rutas de imágenes    │   ├── 📄 bcrypt.test.js          # Tests de encriptación
-
-    │   ├── 📄 booking.router.js       # Rutas de reservas    │   ├── 📄 middlewares.unit.test.js # Tests de middlewares
-
-    │   └── 📄 review.router.js        # Rutas de reseñas    │   ├── 📄 roles.test.js           # Tests de sistema de roles
-
-    │    │   └── 📄 rateLimit.timers.test.js # Tests de rate limiting
-
-    ├── 📂 services/    │
-
-    │   ├── 📄 user.services.js        # Lógica de negocio de usuarios    └── 📂 utils/
-
-    │   ├── 📄 city.services.js        # Lógica de negocio de ciudades│   │   ├── catchError.js   # Manejo de errores
-
-    │   ├── 📄 hotel.services.js       # Lógica de negocio de hoteles│   │   ├── connection.js   # Conexión a BD
-
-    │   ├── 📄 image.services.js       # Lógica de negocio de imágenes│   │   └── errorHandler.js # Handler global de errores
-
-    │   ├── 📄 booking.services.js     # Lógica de negocio de reservas│   ├── seeders/           # Datos de prueba
-
-    │   └── 📄 review.services.js      # Lógica de negocio de reseñas│   └── tests/
-
-    ││       └── testMigrate.js # Pruebas de migración
-
-    ├── 📂 tests/├── config/
-
-    │   ├── 📄 setup.js                # Configuración de tests│   └── config.json        # Configuración de Sequelize
-
-    │   ├── 📄 testMigrate.js          # Utilidad de migración para tests├── .sequelizerc           # Configuración de rutas de Sequelize
-
-    │   ├── 📄 bcrypt.test.js          # Tests de encriptación (9 tests)├── .env                   # Variables de entorno
-
-    │   ├── 📄 booking.test.js         # Tests de reservas (8 tests)├── package.json
-
-    │   ├── 📄 city.test.js            # Tests de ciudades (5 tests)└── README.md
-
-    │   ├── 📄 hotel.test.js           # Tests de hoteles (8 tests)```
-
-    │   ├── 📄 image.test.js           # Tests de imágenes (9 tests)
-
-    │   ├── 📄 review.test.js          # Tests de reseñas (9 tests)## 🚀 Inicio Rápido
-
-    │   ├── 📄 user.test.js            # Tests de usuarios (5 tests)
-
-    │   ├── 📄 middlewares.unit.test.js # Tests de middlewares (15 tests)### 1. Clonar el proyecto
-
-    │   ├── 📄 roles.test.js           # Tests de sistema de roles (10 tests)
-
-    │   └── 📄 rateLimit.timers.test.js # Tests de rate limiting (8 tests)```bash
-
-    │git clone <repository-url>
-
-    └── 📂 utils/cd bookapp
-
-        ├── 📄 catchError.js           # Manejo de errores```
-
-        ├── 📄 connection.js           # Conexión a BD
-
-        └── 📄 errorHandler.js         # Handler global de errores### 2. Instalar dependencias
-
-````
-
-```bash
-
-## 🚀 Inicio Rápidonpm install
+| Tecnologia | Version | Uso |
+|---|---|---|
+| **dotenv** | 16.4.5 | Gestion de variables de entorno |
+| **nodemon** | 3.1.7 | Auto-recarga en desarrollo |
+| **sequelize-cli** | 6.6.2 | Gestion de migraciones y seeders |
+
+## Estructura del Proyecto
 
 ```
+bookapp/
+├── .env.example                     # Template de variables de entorno
+├── .gitignore                       # Archivos ignorados por Git
+├── .sequelizerc                     # Configuracion de rutas Sequelize CLI
+├── .vercelignore                    # Archivos ignorados en deploy Vercel
+├── jest.config.js                   # Configuracion de Jest
+├── package.json                     # Dependencias y scripts
+├── package-lock.json                # Lock de dependencias
+├── roles.json                       # Definicion de roles (admin, moderator, guest, user)
+├── vercel.json                      # Configuracion de despliegue Vercel
+├── README.md                        # Documentacion principal
+│
+└── src/
+    ├── app.js                       # Configuracion de Express (middleware, rutas)
+    ├── server.js                    # Punto de entrada del servidor
+    │
+    ├── config/
+    │   └── config.js                # Configuracion de BD por ambiente (dev/test/prod)
+    │
+    ├── controllers/
+    │   ├── user.controllers.js      # Controladores de usuarios + autenticacion
+    │   ├── city.controllers.js      # Controladores de ciudades
+    │   ├── hotel.controllers.js     # Controladores de hoteles
+    │   ├── image.controllers.js     # Controladores de imagenes
+    │   ├── booking.controllers.js   # Controladores de reservas
+    │   ├── review.controllers.js    # Controladores de resenas
+    │   └── review-vote.controllers.js # Controladores de votos de resenas
+    │
+    ├── middlewares/
+    │   ├── index.js                 # Exportador central de middlewares
+    │   ├── auth.middleware.js       # Verificacion JWT
+    │   ├── validation.middleware.js # Validacion de datos de entrada
+    │   ├── rateLimit.middleware.js  # Rate limiting en login
+    │   └── verifiedRole.js         # Verificacion de roles (RBAC)
+    │
+    ├── migrations/
+    │   ├── 20250929190807-create-user.js        # Tabla users
+    │   ├── 20251001142626-create-city.js        # Tabla cities
+    │   ├── 20251002030300-create-hotel.js       # Tabla hotels
+    │   ├── 20251002164323-create-image.js       # Tabla images
+    │   ├── 20251007161623-create-booking.js     # Tabla Bookings
+    │   ├── 20251007161954-create-review.js      # Tabla Reviews
+    │   ├── 20251010000000-create-review-vote.js # Tabla ReviewVotes
+    │   └── 20251010193648-create-review-vote.js
+    │
+    ├── models/
+    │   ├── index.js                 # Cargador automatico de modelos
+    │   ├── user.js                  # Modelo User
+    │   ├── city.js                  # Modelo City
+    │   ├── hotel.js                 # Modelo Hotel
+    │   ├── image.js                 # Modelo Image
+    │   ├── booking.js               # Modelo Booking
+    │   ├── review.js                # Modelo Review
+    │   └── reviewvote.js            # Modelo ReviewVote (tabla N:N)
+    │
+    ├── routes/
+    │   ├── index.js                 # Router principal (monta todas las sub-rutas)
+    │   ├── user.router.js           # Rutas de usuarios
+    │   ├── city.router.js           # Rutas de ciudades
+    │   ├── hotel.router.js          # Rutas de hoteles
+    │   ├── image.router.js          # Rutas de imagenes
+    │   ├── booking.router.js        # Rutas de reservas
+    │   ├── review.router.js         # Rutas de resenas
+    │   └── review-vote.router.js    # Rutas de votos de resenas
+    │
+    ├── seeders/
+    │   └── 20251108000000-create-admin-user.js  # Seeder de usuario admin
+    │
+    ├── services/
+    │   ├── user.services.js         # Logica de negocio de usuarios
+    │   ├── city.services.js         # Logica de negocio de ciudades
+    │   ├── hotel.services.js        # Logica de negocio de hoteles
+    │   ├── image.services.js        # Logica de negocio de imagenes
+    │   ├── booking.services.js      # Logica de negocio de reservas
+    │   ├── review.services.js       # Logica de negocio de resenas
+    │   └── review-vote.services.js  # Logica de negocio de votos
+    │
+    ├── tests/
+    │   ├── setup.js                 # Configuracion global de tests
+    │   ├── testMigrate.js           # Utilidad de reset de BD para tests
+    │   ├── bcrypt.test.js           # Tests de encriptacion (9 tests)
+    │   ├── booking.test.js          # Tests de reservas (8 tests)
+    │   ├── city.test.js             # Tests de ciudades (5 tests)
+    │   ├── hotel.test.js            # Tests de hoteles (8 tests)
+    │   ├── image.test.js            # Tests de imagenes (9 tests)
+    │   ├── review.test.js           # Tests de resenas (9 tests)
+    │   ├── review-vote.test.js      # Tests de votos de resenas
+    │   ├── user.test.js             # Tests de usuarios (7 tests)
+    │   ├── middlewares.unit.test.js  # Tests unitarios de middlewares (15 tests)
+    │   ├── roles.test.js            # Tests de sistema de roles (10 tests)
+    │   └── rateLimit.timers.test.js  # Tests de rate limiting (8 tests)
+    │
+    └── utils/
+        ├── catchError.js            # Wrapper de errores async para controladores
+        ├── customErrors.js          # Clases de error personalizadas
+        ├── connection.js            # Utilidad de conexion Sequelize
+        └── errorHandler.js          # Handler global de errores Express
+```
+
+## Inicio Rapido
 
 ### 1. Clonar el proyecto
 
-### 3. Configurar Variables de Entorno
+```bash
+git clone https://github.com/Node-js-paul/work-final-gen39bookApp.git
+cd bookapp-psql-production
+```
 
-```````bash
-
-git clone https://github.com/Node-js-paul/work-final-gen39bookApp.gitCrear archivo `.env` en la raíz del proyecto:
-
-cd bookapp
-
-``````env
-
-# Configuración del Servidor
-
-### 2. Instalar dependenciasNODE_ENV=development
-
-PORT=8080
+### 2. Instalar dependencias
 
 ```bash
+npm install
+```
 
-npm install# Configuración JWT
+### 3. Configurar variables de entorno
 
-```TOKEN_SECRET=e4dfdba877d61591279e4b4d2f25486843da94a9922674976aa6d195e74d453404e9ac22c7c86b851394e90a6dd0c4531f39c39b9605a0602b03068076892c45
+Copiar el archivo de ejemplo y configurar:
 
+```bash
+cp .env.example .env
+```
 
+Editar `.env` con tus valores:
 
-### 3. Configurar Variables de Entorno# Configuración de Base de Datos
+```env
+# Environment
+NODE_ENV=development
 
-DATABASE_URL_DEVELOPMENT=postgres://postgres:root@127.0.0.1:5433/work_final
-
-Crear archivo `.env` en la raíz del proyecto:DATABASE_URL_TEST=postgres://postgres:root@127.0.0.1:5433/work_final_test
-
-DATABASE_URL_PRODUCTION=postgres://postgres:root@127.0.0.1:5433/work_final
-
-```env```
-
-# Configuración del Servidor
-
-NODE_ENV=development### 🔧 Configuración de PostgreSQL
-
+# Puerto del servidor
 PORT=8080
 
-Asegúrate de tener PostgreSQL instalado y ejecutándose:
+# JWT Configuration
+TOKEN_SECRET=tu_token_secret_aqui
+JWT_SECRET=tu_jwt_secret_aqui
+TOKEN_EXPIRES_IN=1d
 
-# Configuración JWT
-
-TOKEN_SECRET=e4dfdba877d61591279e4b4d2f25486843da94a9922674976aa6d195e74d453404e9ac22c7c86b851394e90a6dd0c4531f39c39b9605a0602b03068076892c45- **Usuario**: postgres
-
-- **Contraseña**: root
-
-# Configuración de Base de Datos- **Base de datos**: work_final
-
-DATABASE_URL_DEVELOPMENT=postgres://postgres:root@127.0.0.1:5433/work_final- **Puerto**: 5433
-
-DATABASE_URL_TEST=postgres://postgres:root@127.0.0.1:5433/work_final_test
-
-DATABASE_URL_PRODUCTION=postgres://postgres:root@127.0.0.1:5433/work_final### 4. Configurar base de datos
-
-```````
-
-#### Crear la base de datos en PostgreSQL
+# Database URLs - Local Development
+DATABASE_URL=postgres://postgres:root@127.0.0.1:5433/work_final
+```
 
 ### 4. Configurar PostgreSQL
 
-````sql
+Asegurate de tener PostgreSQL instalado y ejecutandose:
 
-Asegúrate de tener PostgreSQL instalado y ejecutándose:-- Conectarse a PostgreSQL y crear la base de datos
-
-CREATE DATABASE work_final;
-
-- **Usuario**: postgres```
-
-- **Contraseña**: root
-
-- **Base de datos**: work_final#### Ejecutar migraciones
-
+- **Usuario**: postgres
+- **Contrasena**: root
+- **Base de datos**: work_final
 - **Puerto**: 5433
 
-```bash
-
-#### Crear la base de datos# Ejecutar migraciones
-
-npx sequelize db:migrate
+Crear la base de datos:
 
 ```sql
-
--- Conectarse a PostgreSQL y crear la base de datos# (Opcional) Ejecutar seeders
-
-CREATE DATABASE work_final;npx sequelize db:seed:all
-
-CREATE DATABASE work_final_test;```
-
-````
-
-#### Verificar configuración
-
-#### Ejecutar migraciones
-
-- El proyecto usa **PostgreSQL** en lugar de MySQL
-
-```bash- La configuración está en `config/config.json`y`.sequelizerc`
-
-# Ejecutar migraciones- Las rutas de Sequelize están configuradas para la estructura `src/`
-
-npx sequelize db:migrate
-
-### 5. Ejecutar el proyecto
-
-# (Opcional) Ejecutar seeders si existen
-
-npx sequelize db:seed:all```bash
-
-```````# Desarrollo
-
-npm run dev
-
-### 5. Ejecutar el proyecto
-
-# Producción
-
-```bashnpm start
-
-# Desarrollo con auto-reload```
-
-npm run dev
-
-## 📝 Scripts Disponibles
-
-# Producción
-
-npm start- `npm run dev` - Ejecuta el servidor en modo desarrollo con nodemon
-
-- `npm start` - Ejecuta el servidor en modo producción
-
-# Tests (incluye reset automático de BD)- `npm test` - Ejecuta las pruebas con Jest
-
-npm test- `npm run reset:migrate` - Resetea las migraciones
-
-```- `npm run production:migrate` - Ejecuta migraciones en producción
-
-
-
-## 📝 Scripts Disponibles## 🗃️ Comandos Sequelize Útiles
-
-
-
-```json### Generar modelos
-
-{
-
-  "dev": "nodemon src/server",           // Desarrollo con nodemon```bash
-
-  "start": "node src/server",            // Producciónnpx sequelize model:generate --name ModelName --attributes field1:string,field2:integer
-
-  "test": "jest --detectOpenHandles",    // Testing con Jest```
-
-  "reset:migrate": "node src/tests/testMigrate.js", // Reset migraciones
-
-  "pretest": "npm run reset:migrate"     // Pre-test automático### Migraciones
-
-}
-
-``````bash
-
-# Ejecutar migraciones hacia adelante
-
-## 🌐 API Endpointsnpx sequelize db:migrate
-
-
-
-### Base URL: `http://localhost:8080/api/v1`# Revertir última migración
-
-npx sequelize db:migrate:undo
-
-### 🔐 Autenticación y Usuarios
-
-# Crear nueva migración
-
-| Método   | Endpoint       | Middlewares                           | Descripción         | Rol Requerido |npx sequelize migration:generate --name migration-name
-
-|----------|----------------|---------------------------------------|---------------------|---------------|```
-
-| **POST** | `/users`       | `validateUserData`                    | Registro de usuario | Público       |
-
-| **POST** | `/users/login` | `rateLimitLogin`, `validateLoginData` | Login de usuario    | Público       |### Seeders
-
-
-
-### 👥 Gestión de Usuarios```bash
-
-# Generar seeder
-
-| Método     | Endpoint         | Middlewares                                                                 | Descripción               | Rol Requerido   |npx sequelize-cli seed:generate --name seeder-name
-
-|------------|------------------|-----------------------------------------------------------------------------|---------------------------|-----------------|
-
-| **GET**    | `/users`         | `verifyJWT`, `verifyAdmin`                                                  | Listar todos los usuarios | Admin           |# Ejecutar seeders
-
-| **GET**    | `/users/profile` | `verifyJWT`                                                                 | Obtener perfil propio     | Cualquiera      |npx sequelize db:seed:all
-
-| **PUT**    | `/users/profile` | `verifyJWT`, `validateUserData`                                             | Actualizar perfil propio  | Cualquiera      |
-
-| **GET**    | `/users/:id`     | `verifyJWT`, `verifyAdminOrModerator`, `validateUserId`                     | Obtener usuario por ID    | Admin/Moderator |# Revertir seeders
-
-| **PUT**    | `/users/:id`     | `verifyJWT`, `verifyAdminOrModerator`, `validateUserId`, `validateUserData` | Actualizar usuario        | Admin/Moderator |npx sequelize db:seed:undo:all
-
-| **DELETE** | `/users/:id`     | `verifyJWT`, `verifyAdmin`, `validateUserId`                                | Eliminar usuario          | Admin           |```
-
-
-
-### 🏙️ Ciudades## 🔐 Autenticación
-
-
-
-| Método     | Endpoint     | Middlewares                                      | Descripción           | Rol Requerido   |El template incluye autenticación JWT lista para usar:
-
-|------------|--------------|--------------------------------------------------|-----------------------|-----------------|
-
-| **GET**    | `/cities`    | -                                                | Listar ciudades       | Público         |- Registro de usuarios
-
-| **POST**   | `/cities`    | `verifyJWT`, `verifyAdminOrModerator`            | Crear ciudad          | Admin/Moderator |- Login con hash de contraseñas
-
-| **GET**    | `/cities/:id`| -                                                | Obtener ciudad por ID | Público         |- Middleware de verificación JWT
-
-| **GET**    | `/cities/country/:country` | -                              | Ciudades por país     | Público         |- Rutas protegidas
-
-
-
-### 🏨 Hoteles## 🧪 Testing
-
-
-
-| Método     | Endpoint        | Middlewares                                      | Descripción             | Rol Requerido   |```bash
-
-|------------|-----------------|--------------------------------------------------|-------------------------|-----------------|# Ejecutar todas las pruebas
-
-| **GET**    | `/hotels`       | -                                                | Listar hoteles          | Público         |npm test
-
-| **POST**   | `/hotels`       | `verifyJWT`, `verifyAdminOrModerator`            | Crear hotel             | Admin/Moderator |
-
-| **GET**    | `/hotels/:id`   | -                                                | Obtener hotel por ID    | Público         |# Ejecutar pruebas en modo watch
-
-| **PUT**    | `/hotels/:id`   | `verifyJWT`, `verifyAdminOrModerator`            | Actualizar hotel        | Admin/Moderator |npm test -- --watch
-
-| **DELETE** | `/hotels/:id`   | `verifyJWT`, `verifyAdmin`                       | Eliminar hotel          | Admin           |```
-
-| **GET**    | `/hotels/city/:cityId` | -                                        | Hoteles por ciudad      | Público         |
-
-## 🛡️ Seguridad
-
-### 🖼️ Imágenes
-
-- Helmet para headers de seguridad
-
-| Método     | Endpoint        | Middlewares                                      | Descripción             | Rol Requerido   |- CORS configurado
-
-|------------|-----------------|--------------------------------------------------|-------------------------|-----------------|- Encriptación de contraseñas con bcrypt
-
-| **GET**    | `/images`       | -                                                | Listar imágenes         | Público         |- Autenticación JWT
-
-| **POST**   | `/images`       | `verifyJWT`, `verifyAdminOrModerator`            | Crear imagen            | Admin/Moderator |- Validación de datos
-
-| **GET**    | `/images/:id`   | -                                                | Obtener imagen por ID   | Público         |
-
-| **PUT**    | `/images/:id`   | `verifyJWT`, `verifyAdminOrModerator`            | Actualizar imagen       | Admin/Moderator |## �️ API Endpoints
-
-| **DELETE** | `/images/:id`   | `verifyJWT`, `verifyAdminOrModerator`            | Eliminar imagen         | Admin/Moderator |
-
-| **GET**    | `/images/hotel/:hotelId` | -                                      | Imágenes por hotel      | Público         |### Base URL: `http://localhost:8080/api/v1`
-
-
-
-### 📅 Reservas (Bookings)### � Autenticación y Usuarios
-
-
-
-| Método     | Endpoint          | Middlewares                                      | Descripción               | Rol Requerido   || Método   | Endpoint       | Middlewares                           | Descripción         | Rol Requerido |
-
-|------------|-------------------|--------------------------------------------------|---------------------------|-----------------|| -------- | -------------- | ------------------------------------- | ------------------- | ------------- |
-
-| **GET**    | `/bookings`       | `verifyJWT`, `verifyAdminOrModerator`            | Listar todas las reservas | Admin/Moderator || **POST** | `/users`       | `validateUserData`                    | Registro de usuario | Público       |
-
-| **POST**   | `/bookings`       | `verifyJWT`                                      | Crear reserva             | Autenticado     || **POST** | `/users/login` | `rateLimitLogin`, `validateLoginData` | Login de usuario    | Público       |
-
-| **GET**    | `/bookings/:id`   | `verifyJWT`                                      | Obtener reserva por ID    | Propietario/Admin |
-
-| **PUT**    | `/bookings/:id`   | `verifyJWT`                                      | Actualizar reserva        | Propietario/Admin |### 👥 Gestión de Usuarios
-
-| **DELETE** | `/bookings/:id`   | `verifyJWT`                                      | Cancelar reserva          | Propietario/Admin |
-
-| **GET**    | `/bookings/user/:userId` | `verifyJWT`                               | Reservas del usuario      | Propietario/Admin || Método     | Endpoint         | Middlewares                                                                 | Descripción               | Rol Requerido   |
-
-| **GET**    | `/bookings/hotel/:hotelId` | `verifyJWT`, `verifyAdminOrModerator`     | Reservas del hotel        | Admin/Moderator || ---------- | ---------------- | --------------------------------------------------------------------------- | ------------------------- | --------------- |
-
-| **GET**    | `/users`         | `verifyJWT`, `verifyAdmin`                                                  | Listar todos los usuarios | Admin           |
-
-### ⭐ Reseñas (Reviews)| **GET**    | `/users/profile` | `verifyJWT`                                                                 | Obtener perfil propio     | Cualquiera      |
-
-| **PUT**    | `/users/profile` | `verifyJWT`, `validateUserData`                                             | Actualizar perfil propio  | Cualquiera      |
-
-| Método     | Endpoint          | Middlewares                                      | Descripción               | Rol Requerido   || **GET**    | `/users/:id`     | `verifyJWT`, `verifyAdminOrModerator`, `validateUserId`                     | Obtener usuario por ID    | Admin/Moderator |
-
-|------------|-------------------|--------------------------------------------------|---------------------------|-----------------|| **PUT**    | `/users/:id`     | `verifyJWT`, `verifyAdminOrModerator`, `validateUserId`, `validateUserData` | Actualizar usuario        | Admin/Moderator |
-
-| **GET**    | `/reviews`        | -                                                | Listar todas las reseñas  | Público         || **DELETE** | `/users/:id`     | `verifyJWT`, `verifyAdmin`, `validateUserId`                                | Eliminar usuario          | Admin           |
-
-| **POST**   | `/reviews`        | `verifyJWT`                                      | Crear reseña              | Autenticado     |
-
-| **GET**    | `/reviews/:id`    | -                                                | Obtener reseña por ID     | Público         |## 👥 Sistema de Roles
-
-| **PUT**    | `/reviews/:id`    | `verifyJWT`                                      | Actualizar reseña         | Propietario/Admin |
-
-| **DELETE** | `/reviews/:id`    | `verifyJWT`                                      | Eliminar reseña           | Propietario/Admin |### Roles Disponibles
-
-| **GET**    | `/reviews/user/:userId` | -                                          | Reseñas del usuario       | Público         |
-
-| **GET**    | `/reviews/hotel/:hotelId` | -                                        | Reseñas del hotel         | Público         || ID    | Rol         | Descripción               | Permisos                             |
-
-| ----- | ----------- | ------------------------- | ------------------------------------ |
-
-## 👥 Sistema de Roles| **1** | `admin`     | Administrador del sistema | Acceso completo a todos los recursos |
-
-| **2** | `moderator` | Moderador de contenido    | Gestión de usuarios y contenido      |
-
-### Roles Disponibles| **3** | `guest`     | Usuario invitado          | Acceso limitado de solo lectura      |
-
-| **4** | `user`      | Usuario estándar          | Acceso a funciones básicas           |
-
-| ID  | Rol         | Descripción               | Permisos                             |
-
-|-----|-------------|---------------------------|--------------------------------------|## 🧪 Testing
-
-| 1   | `admin`     | Administrador del sistema | Acceso completo a todos los recursos |
-
-| 2   | `moderator` | Moderador de contenido    | Gestión de usuarios y contenido      |### Cobertura de Testing
-
-| 3   | `guest`     | Usuario invitado          | Acceso limitado de solo lectura      |
-
-| 4   | `user`      | Usuario estándar          | Acceso a funciones básicas           || Componente            | Tests        | Estado             | Cobertura |
-
-| --------------------- | ------------ | ------------------ | --------- |
-
-### Middlewares de Roles| **Bcrypt Encryption** | 9 tests      | ✅ Passing         | 100%      |
-
-| **Middlewares Unit**  | 15 tests     | ✅ Passing         | 100%      |
-
-```javascript| **Role System**       | 10 tests     | ✅ Passing         | 100%      |
-
-// Verificar Admin únicamente| **Rate Limiting**     | 8 tests      | ✅ Passing         | 100%      |
-
-verifyAdmin| **Total**             | **42 tests** | **✅ All Passing** | **100%**  |
-
-
-
-// Verificar Admin o Moderator## 🤝 Contribución
-
-verifyAdminOrModerator
-
-1. Fork el proyecto
-
-// Verificar cualquier rol autenticado2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-
-verifyAnyRole3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-
-// Verificar rol específico5. Abre un Pull Request
-
-verifyRole(['admin', 'moderator'])
-
-```## 📄 Licencia
-
-
-
-## 🛡️ Seguridad ImplementadaEste proyecto está bajo la Licencia ISC.
-
-
-
-### 🔐 Autenticación JWT## ✨ Personalización
-
-
-
-- **Generación**: Login exitoso genera token JWT con expiraciónEste template está diseñado para ser fácilmente personalizable:
-
-- **Verificación**: Middleware `verifyJWT` valida tokens en rutas protegidas
-
-- **Headers**: `Authorization: Bearer <token>`1. **Modifica los modelos**: Agrega tus propios modelos en `src/models/`
-
-- **Expiración**: Tokens configurables por tiempo2. **Crea nuevas rutas**: Añade routers en `src/routes/`
-
-3. **Personaliza la autenticación**: Modifica `src/middlewares/auth.middleware.js`
-
-### 🔒 Encriptación Bcrypt4. **Agrega middleware**: Extiende `src/middlewares/` o `src/app.js`
-
-5. **Configura tu BD**: Ajusta `config/config.json`
-
-- **Hash automático**: Contraseñas se encriptan antes de guardar
-
-- **Salt rounds**: Configuración de seguridad adjustable## 🔧 Configuración Específica PostgreSQL
-
-- **Verificación**: Login compara hashes de forma segura
-
-- **Actualización**: Cambios de contraseña re-encriptan automáticamente### Dependencias necesarias
-
-
-
-### ⚡ Rate Limiting```bash
-
-npm install pg pg-hstore
-
-- **Login**: Protección contra ataques de fuerza bruta```
-
-- **API**: Limitación de requests por IP
-
-- **Configuración**: Ventanas de tiempo y límites adjustables### Archivo de configuración `.sequelizerc`
-
-- **Headers**: Respuestas incluyen información de límites
-
-```javascript
-
-### 🛡️ Validacionesconst path = require("path");
-
-
-
-- **Datos de entrada**: Middleware `validation.middleware.js`module.exports = {
-
-- **Sanitización**: Limpieza de datos peligrosos  config: path.resolve("config", "config.json"),
-
-- **Esquemas**: Validación de estructura de datos  "models-path": path.resolve("src", "models"),
-
-- **Errores**: Respuestas consistentes de validación  "seeders-path": path.resolve("src", "seeders"),
-
-  "migrations-path": path.resolve("src", "migrations"),
-
-## 🧪 Testing Completo};
-
-```````
-
-### Cobertura de Testing (99 Tests Totales)
-
-### Configuración `config/config.json`
-
-| Componente | Tests | Estado | Descripción |
-
-|-----------------------|-------|------------|---------------------------------------|```json
-
-| **Bcrypt Encryption** | 9 | ✅ Passing | Encriptación y verificación segura |{
-
-| **Booking System** | 8 | ✅ Passing | CRUD completo de reservas | "development": {
-
-| **City Management** | 5 | ✅ Passing | Gestión de ciudades | "username": "postgres",
-
-| **Hotel Management** | 8 | ✅ Passing | CRUD completo de hoteles | "password": "root",
-
-| **Image Management** | 9 | ✅ Passing | Gestión de imágenes | "database": "work_final",
-
-| **Review System** | 9 | ✅ Passing | Sistema de reseñas | "host": "127.0.0.1",
-
-| **User Management** | 5 | ✅ Passing | Autenticación y gestión de usuarios | "port": 5433,
-
-| **Middlewares Unit** | 15 | ✅ Passing | Middlewares de seguridad | "dialect": "postgres"
-
-| **Role System** | 10 | ✅ Passing | Sistema de roles y permisos | }
-
-| **Rate Limiting** | 8 | ✅ Passing | Protección contra ataques |}
-
-| **Otros Tests** | 13 | ✅ Passing | Tests adicionales del sistema |```
-
-### Comandos de Testing## ❗ Solución de Problemas Comunes
-
-```bash### Error: "Please install mysql2 package manually"
-
-# Ejecutar todos los tests
-
-npm test**Solución**: El proyecto usa PostgreSQL, no MySQL. Instala `pg` en su lugar.
-
-
-
-# Ejecutar tests específicos### Error: "ECONNREFUSED 127.0.0.1:5433"
-
-npm test -- bcrypt.test.js
-
-npm test -- --testNamePattern="User"**Solución**: PostgreSQL no está ejecutándose. Inicia el servicio de PostgreSQL.
-
-
-
-# Ejecutar en modo watch### Error: "Cannot find config.json"
-
-npm test -- --watch
-
-**Solución**: Crea el archivo `.sequelizerc` para configurar las rutas correctas.
-
-# Cobertura de código
-
-npm test -- --coverage### Error: "SASL: SCRAM-SERVER-FIRST-MESSAGE"
-
+CREATE DATABASE work_final;
 ```
 
-**Solución**: Verifica las credenciales en `config.json` (usuario: postgres, contraseña: root).
-
-## 🗃️ Comandos Sequelize
-
-¡Comienza a construir tu API de reservas de hoteles! 🎉
-
-### Generar Modelos
+### 5. Ejecutar migraciones
 
 ```bash
-npx sequelize model:generate --name Hotel --attributes name:string,description:text,price:decimal,address:string,lat:decimal,lon:decimal,rating:decimal,cityId:integer
+npx sequelize db:migrate
+```
+
+### 6. Ejecutar seeder de admin (opcional)
+
+```bash
+npm run db:seed
+```
+
+Esto crea un usuario administrador por defecto:
+- **Email**: admin@bookapp.com
+- **Contrasena**: Admin123!
+- **Rol**: admin (ID: 1)
+
+### 7. Ejecutar el servidor
+
+```bash
+# Desarrollo (con auto-reload)
+npm run dev
+
+# Produccion
+npm start
+```
+
+El servidor estara disponible en `http://localhost:8080`
+
+## Scripts Disponibles
+
+| Script | Comando | Descripcion |
+|---|---|---|
+| `dev` | `nodemon src/server` | Ejecuta en modo desarrollo con auto-reload |
+| `start` | `node src/server` | Ejecuta en modo produccion |
+| `test` | `jest --detectOpenHandles` | Ejecuta todos los tests (resetea BD automaticamente) |
+| `test:review-votes` | `jest src/tests/review-vote.test.js --detectOpenHandles --verbose` | Ejecuta solo tests de review-votes |
+| `reset:migrate` | `node src/tests/testMigrate.js` | Resetea todas las migraciones (undo + migrate) |
+| `db:seed` | `npx sequelize-cli db:seed:all` | Ejecuta los seeders |
+| `db:seed:undo` | `npx sequelize-cli db:seed:undo:all` | Revierte los seeders |
+
+> **Nota**: El script `test` ejecuta automaticamente `reset:migrate` antes de los tests (via `pretest` hook).
+
+## Variables de Entorno
+
+| Variable | Descripcion | Ejemplo |
+|---|---|---|
+| `NODE_ENV` | Ambiente de ejecucion | `development`, `test`, `production` |
+| `PORT` | Puerto del servidor | `8080` |
+| `TOKEN_SECRET` | Secreto para firmar tokens JWT | Hex string de 128 caracteres |
+| `JWT_SECRET` | Secreto alternativo JWT | Hex string de 128 caracteres |
+| `TOKEN_EXPIRES_IN` | Tiempo de expiracion del token | `1d`, `24h`, `3600` |
+| `DATABASE_URL` | URL de conexion a PostgreSQL | `postgres://user:pass@host:port/db` |
+
+Ver `.env.example` para la plantilla completa.
+
+## Base de Datos
+
+### Configuracion
+
+El archivo `src/config/config.js` configura la conexion a PostgreSQL por ambiente:
+
+- **development**: Usa `DATABASE_URL`, sin SSL, sin logging
+- **test**: Usa `DATABASE_URL`, sin SSL, sin logging
+- **production**: Usa `DATABASE_URL`, con SSL (`rejectUnauthorized: false`)
+
+### Migraciones (7 tablas)
+
+| Migracion | Tabla | Columnas principales |
+|---|---|---|
+| `create-user` | `Users` | id, firstName, lastName, email (unique), password, gender (ENUM), role |
+| `create-city` | `Cities` | id, name, country, countryId |
+| `create-hotel` | `Hotels` | id, name, description (TEXT), price (DECIMAL), address, lat, lon, rating, cityId |
+| `create-image` | `Images` | id, url, alt, hotelId |
+| `create-booking` | `Bookings` | id, userId, hotelId, checkIn, checkOut, totalPrice, status |
+| `create-review` | `Reviews` | id, userId, hotelId, rating, comment (TEXT) |
+| `create-review-vote` | `ReviewVotes` | id, userId, reviewId, helpful (BOOLEAN) |
+
+### Relaciones entre modelos
+
+```
+City 1:N Hotel
+Hotel 1:N Image
+Hotel 1:N Booking
+Hotel 1:N Review
+User 1:N Booking
+User 1:N Review
+User 1:N ReviewVote
+Review 1:N ReviewVote
+User N:N Review (through ReviewVote)
+```
+
+### Seeders
+
+| Seeder | Descripcion |
+|---|---|
+| `create-admin-user` | Crea usuario admin (`admin@bookapp.com` / `Admin123!`) con rol 1 |
+
+## API Endpoints
+
+**Base URL**: `http://localhost:8080/api/v1`
+
+### Autenticacion y Usuarios (`/users`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| POST | `/users` | `validateUserData` | Registro de usuario | Publico |
+| POST | `/users/login` | `rateLimitLogin`, `validateLoginData` | Login de usuario | Publico |
+| GET | `/users` | `verifyJWT`, `verifyAdmin` | Listar todos los usuarios | Admin |
+| GET | `/users/profile` | `verifyJWT` | Obtener perfil propio | Autenticado |
+| PUT | `/users/profile` | `verifyJWT`, `validateUserData` | Actualizar perfil propio | Autenticado |
+| GET | `/users/:id` | `verifyJWT`, `verifyAdminOrModerator`, `validateUserId` | Obtener usuario por ID | Admin/Moderator |
+| PUT | `/users/:id` | `verifyJWT`, `verifyAdminOrModerator`, `validateUserId`, `validateUserData` | Actualizar usuario | Admin/Moderator |
+| DELETE | `/users/:id` | `verifyJWT`, `verifyAdmin`, `validateUserId` | Eliminar usuario | Admin |
+
+### Ciudades (`/cities`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| GET | `/cities` | - | Listar todas las ciudades | Publico |
+| POST | `/cities` | `verifyJWT`, `verifyAdminOrModerator` | Crear ciudad | Admin/Moderator |
+| GET | `/cities/country/:country` | - | Obtener ciudades por pais | Publico |
+| GET | `/cities/:id` | - | Obtener ciudad por ID | Publico |
+| PUT | `/cities/:id` | `verifyJWT`, `verifyAdminOrModerator` | Actualizar ciudad | Admin/Moderator |
+| DELETE | `/cities/:id` | `verifyJWT`, `verifyAdmin` | Eliminar ciudad | Admin |
+
+### Hoteles (`/hotels`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| GET | `/hotels` | - | Listar todos los hoteles | Publico |
+| POST | `/hotels` | `verifyJWT`, `verifyAdminOrModerator`, `validateHotelData` | Crear hotel | Admin/Moderator |
+| GET | `/hotels/city/:cityId` | - | Obtener hoteles por ciudad | Publico |
+| GET | `/hotels/:id` | `validateHotelId` | Obtener hotel por ID | Publico |
+| PUT | `/hotels/:id` | `verifyJWT`, `verifyAdminOrModerator`, `validateHotelId`, `validateHotelData` | Actualizar hotel | Admin/Moderator |
+| DELETE | `/hotels/:id` | `verifyJWT`, `verifyAdmin`, `validateHotelId` | Eliminar hotel | Admin |
+
+### Imagenes (`/images`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| GET | `/images` | - | Listar todas las imagenes | Publico |
+| POST | `/images` | `verifyJWT`, `verifyAdminOrModerator`, `validateImageData` | Crear imagen | Admin/Moderator |
+| GET | `/images/hotel/:hotelId` | - | Obtener imagenes por hotel | Publico |
+| GET | `/images/:id` | `validateImageId` | Obtener imagen por ID | Publico |
+| PUT | `/images/:id` | `verifyJWT`, `verifyAdminOrModerator`, `validateImageId`, `validateImageData` | Actualizar imagen | Admin/Moderator |
+| DELETE | `/images/:id` | `verifyJWT`, `verifyAdmin`, `validateImageId` | Eliminar imagen | Admin |
+
+### Reservas - Bookings (`/bookings`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| GET | `/bookings` | - | Listar todas las reservas | Publico |
+| POST | `/bookings` | `verifyJWT` | Crear reserva | Autenticado |
+| GET | `/bookings/user/:userId` | - | Obtener reservas por usuario | Publico |
+| GET | `/bookings/hotel/:hotelId` | - | Obtener reservas por hotel | Publico |
+| GET | `/bookings/me/bookings` | `verifyJWT` | Obtener mis reservas | Autenticado |
+| GET | `/bookings/:id` | - | Obtener reserva por ID | Publico |
+| PUT | `/bookings/:id` | `verifyJWT` | Actualizar reserva | Autenticado |
+| DELETE | `/bookings/:id` | `verifyJWT` | Eliminar reserva | Autenticado |
+
+### Resenas - Reviews (`/reviews`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| GET | `/reviews` | - | Listar todas las resenas | Publico |
+| POST | `/reviews` | `verifyJWT` | Crear resena | Autenticado |
+| GET | `/reviews/user/:userId` | - | Obtener resenas por usuario | Publico |
+| GET | `/reviews/hotel/:hotelId` | - | Obtener resenas por hotel | Publico |
+| GET | `/reviews/hotel/:hotelId/average` | - | Obtener rating promedio del hotel | Publico |
+| GET | `/reviews/me/reviews` | `verifyJWT` | Obtener mis resenas | Autenticado |
+| GET | `/reviews/:id` | - | Obtener resena por ID | Publico |
+| PUT | `/reviews/:id` | `verifyJWT` | Actualizar resena | Autenticado |
+| DELETE | `/reviews/:id` | `verifyJWT` | Eliminar resena | Autenticado |
+
+### Votos de Resenas - Review Votes (`/review-votes`)
+
+| Metodo | Endpoint | Middlewares | Descripcion | Acceso |
+|---|---|---|---|---|
+| POST | `/review-votes/:reviewId/vote` | `verifyJWT` | Votar una resena (util/no util) | Autenticado |
+| DELETE | `/review-votes/:reviewId/vote` | `verifyJWT` | Eliminar voto | Autenticado |
+| GET | `/review-votes/:reviewId/stats` | - | Ver estadisticas de votos | Publico |
+| GET | `/review-votes/:reviewId/my-vote` | `verifyJWT` | Ver mi voto en una resena | Autenticado |
+| GET | `/review-votes/my-votes` | `verifyJWT` | Ver todas mis resenas votadas | Autenticado |
+
+## Sistema de Roles
+
+Los roles se definen en `roles.json` y se validan mediante middlewares en `src/middlewares/verifiedRole.js`.
+
+| ID | Rol | Descripcion | Permisos |
+|---|---|---|---|
+| 1 | `admin` | Administrador del sistema | Acceso completo a todos los recursos |
+| 2 | `moderator` | Moderador de contenido | Gestion de usuarios y contenido |
+| 3 | `guest` | Usuario invitado | Acceso limitado de solo lectura |
+| 4 | `user` | Usuario estandar | Acceso a funciones basicas (reservas, resenas) |
+
+### Middlewares de Roles
+
+```javascript
+// Solo admin
+verifyAdmin
+
+// Admin o moderator
+verifyAdminOrModerator
+
+// Cualquier usuario autenticado con rol valido
+verifyAnyRole
+
+// Roles personalizados
+verifyRole(['admin', 'moderator'])
+```
+
+## Middlewares de Seguridad
+
+### Autenticacion JWT (`auth.middleware.js`)
+- Extrae token Bearer del header `Authorization`
+- Verifica token con `process.env.TOKEN_SECRET`
+- Busca usuario en BD y adjunta a `req.user`
+- Maneja `JsonWebTokenError` y `TokenExpiredError`
+
+### Rate Limiting (`rateLimit.middleware.js`)
+- Maximo 5 intentos de login por email en ventana de 15 minutos
+- Retorna HTTP 429 con tiempo restante
+- Limpieza automatica cada hora
+- Login exitoso limpia intentos del email
+
+### Validaciones (`validation.middleware.js`)
+- `validateUserData`: Valida email, contrasena (min 6 chars), genero, nombres
+- `validateLoginData`: Valida email y contrasena requeridos
+- `validateHotelData`: Valida nombre, descripcion, precio, coordenadas, rating
+- `validateImageData`: Valida URL de imagen y hotelId
+- Bloqueo de asignacion de rol en registro publico
+
+### Error Handling (`utils/`)
+- Clases de error personalizadas: `AppError`, `NotFoundError` (404), `ValidationError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `ConflictError` (409)
+- Handler global que captura errores de Sequelize, foreign keys y errores custom
+- Wrapper `catchError` para controladores async
+
+## Testing
+
+### Configuracion
+
+- **Framework**: Jest 30.2.0 + Supertest 7.1.4
+- **Timeout**: 30 segundos por test
+- **Ejecucion**: Serial (maxWorkers: 1) para evitar conflictos de BD
+- **Pre-test**: Resetea automaticamente la BD con `reset:migrate`
+
+### Cobertura de Tests (~99 Tests)
+
+| Componente | Archivo | Tests | Estado |
+|---|---|---|---|
+| **Bcrypt Encryption** | `bcrypt.test.js` | 9 | Passing |
+| **Booking System** | `booking.test.js` | 8 | Passing |
+| **City Management** | `city.test.js` | 5 | Passing |
+| **Hotel Management** | `hotel.test.js` | 8 | Passing |
+| **Image Management** | `image.test.js` | 9 | Passing |
+| **Review System** | `review.test.js` | 9 | Passing |
+| **Review Vote System** | `review-vote.test.js` | ~13 | Passing |
+| **User Management** | `user.test.js` | 7 | Passing |
+| **Middlewares Unit** | `middlewares.unit.test.js` | 15 | Passing |
+| **Role System** | `roles.test.js` | 10 | Passing |
+| **Rate Limiting** | `rateLimit.timers.test.js` | 8 | Passing |
+
+### Ejecutar Tests
+
+```bash
+# Todos los tests
+npm test
+
+# Tests de review-votes solamente
+npm run test:review-votes
+
+# Tests especificos por nombre
+npm test -- --testNamePattern="User"
+
+# Modo watch
+npm test -- --watch
+
+# Con cobertura
+npm test -- --coverage
+```
+
+## Despliegue en Vercel
+
+El proyecto esta configurado para despliegue serverless en Vercel con Neon PostgreSQL.
+
+### Configuracion
+
+El archivo `vercel.json` configura:
+- Build desde `src/server.js` con `@vercel/node`
+- Todas las rutas dirigidas a `src/server.js`
+
+### Pasos para desplegar
+
+1. Crear una base de datos en [Neon PostgreSQL](https://neon.tech)
+2. Configurar variables de entorno en Vercel:
+   - `NODE_ENV` = `production`
+   - `PORT` = `8080`
+   - `POSTGRES_DATABASE` = Tu URL de Neon PostgreSQL
+   - `JWT_SECRET` = Tu secreto de produccion
+   - `TOKEN_EXPIRES_IN` = `1d`
+3. Desplegar via Vercel Dashboard o CLI
+4. Ejecutar migraciones manualmente despues del primer deploy
+
+### Archivos excluidos del deploy
+
+Ver `.vercelignore`: node_modules, .env, tests, coverage, jest.config.js
+
+## Comandos Sequelize CLI
+
+### Generar modelos
+
+```bash
+npx sequelize model:generate --name ModelName --attributes field1:string,field2:integer
 ```
 
 ### Migraciones
 
 ```bash
-# Ejecutar migraciones hacia adelante
+# Ejecutar migraciones
 npx sequelize db:migrate
 
-# Revertir última migración
+# Revertir ultima migracion
 npx sequelize db:migrate:undo
 
 # Revertir todas las migraciones
 npx sequelize db:migrate:undo:all
 
-# Crear nueva migración
-npx sequelize migration:generate --name add-column-to-hotels
+# Crear nueva migracion
+npx sequelize migration:generate --name migration-name
 ```
 
 ### Seeders
 
 ```bash
 # Generar seeder
-npx sequelize-cli seed:generate --name demo-hotels
+npx sequelize-cli seed:generate --name seeder-name
 
 # Ejecutar seeders
 npx sequelize db:seed:all
@@ -805,54 +570,11 @@ npx sequelize db:seed:all
 npx sequelize db:seed:undo:all
 ```
 
-## 🔧 Configuración de Desarrollo
-
-### Variables de Entorno Requeridas
-
-```env
-# Servidor
-NODE_ENV=development|test|production
-PORT=8080
-
-# JWT
-TOKEN_SECRET=your_super_secret_key_here
-
-# Base de Datos
-DATABASE_URL_DEVELOPMENT=postgres://user:password@host:port/database
-DATABASE_URL_TEST=postgres://user:password@host:port/database_test
-DATABASE_URL_PRODUCTION=postgres://user:password@host:port/database
-```
-
-### Configuración PostgreSQL
-
-```json
-{
-  "development": {
-    "username": "postgres",
-    "password": "root",
-    "database": "work_final",
-    "host": "127.0.0.1",
-    "port": 5433,
-    "dialect": "postgres",
-    "logging": false
-  },
-  "test": {
-    "username": "postgres",
-    "password": "root",
-    "database": "work_final_test",
-    "host": "127.0.0.1",
-    "port": 5433,
-    "dialect": "postgres",
-    "logging": false
-  }
-}
-```
-
-## ❗ Solución de Problemas
+## Solucion de Problemas
 
 ### Error: "ECONNREFUSED 127.0.0.1:5433"
 
-**Solución**: PostgreSQL no está ejecutándose. Inicia el servicio.
+PostgreSQL no esta ejecutandose. Inicia el servicio:
 
 ```bash
 # Windows
@@ -867,7 +589,7 @@ sudo systemctl start postgresql
 
 ### Error: "relation does not exist"
 
-**Solución**: Ejecuta las migraciones.
+No se han ejecutado las migraciones:
 
 ```bash
 npx sequelize db:migrate
@@ -875,7 +597,7 @@ npx sequelize db:migrate
 
 ### Error: "JWT malformed"
 
-**Solución**: Verifica que el token se envíe correctamente en el header.
+Verifica que el token se envie correctamente en el header:
 
 ```javascript
 headers: {
@@ -883,76 +605,33 @@ headers: {
 }
 ```
 
-### Error: "bcrypt compare function error"
+### Error: "Please install mysql2 package manually"
 
-**Solución**: Verifica que la contraseña se esté hasheando correctamente.
-
-## 🚀 Despliegue
-
-### Variables de Producción
-
-```env
-NODE_ENV=production
-PORT=process.env.PORT
-DATABASE_URL_PRODUCTION=your_production_database_url
-TOKEN_SECRET=your_production_secret
-```
-
-### Comandos de Producción
+El proyecto usa PostgreSQL, no MySQL. Si aparece este error, verifica que `pg` y `pg-hstore` esten instalados:
 
 ```bash
-# Construir y migrar
-npm install --production
-npx sequelize db:migrate --env production
-
-# Ejecutar
-npm start
+npm install pg pg-hstore
 ```
 
-## 🤝 Contribución
+### Error: "SASL: SCRAM-SERVER-FIRST-MESSAGE"
 
-1. **Fork** el proyecto
-2. **Crear** rama de feature (`git checkout -b feature/AmazingFeature`)
-3. **Commit** cambios (`git commit -m 'Add: Amazing feature'`)
-4. **Push** a la rama (`git push origin feature/AmazingFeature`)
-5. **Abrir** Pull Request
+Verifica las credenciales en la variable de entorno `DATABASE_URL`.
 
-### Estándares de Código
+## Contribucion
 
-- **ESLint**: Configuración estándar
-- **Prettier**: Formateo automático
-- **Tests**: Cobertura mínima 80%
-- **Commits**: Conventional commits
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add: Amazing feature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
-## 📋 Roadmap
+## Licencia
 
-- [ ] **Autenticación OAuth2** (Google, Facebook)
-- [ ] **Sistema de Notificaciones** (Email, Push)
-- [ ] **Búsqueda Avanzada** (Filtros, Geolocalización)
-- [ ] **Sistema de Pagos** (Stripe, PayPal)
-- [ ] **Chat en Tiempo Real** (Socket.io)
-- [ ] **Dashboard Admin** (Analytics, Métricas)
-- [ ] **API Rate Limiting Avanzado** (Redis)
-- [ ] **Documentación Swagger** (OpenAPI 3.0)
+Este proyecto esta bajo la Licencia **ISC**.
 
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia **ISC** - ver [LICENSE](LICENSE) para más detalles.
-
-## 👨‍💻 Autor
+## Autor
 
 **Paul - Node.js Developer**
 
 - GitHub: [@Node-js-paul](https://github.com/Node-js-paul)
 - Repositorio: [work-final-gen39bookApp](https://github.com/Node-js-paul/work-final-gen39bookApp)
-
-## 🙏 Agradecimientos
-
-- **Academlo** - Por la formación en Node.js
-- **Sequelize Team** - Por el excelente ORM
-- **Jest Community** - Por el framework de testing
-- **Express.js Team** - Por el framework web
-
----
-
-⭐ **¡Dale una estrella si este proyecto te ayudó!** ⭐
